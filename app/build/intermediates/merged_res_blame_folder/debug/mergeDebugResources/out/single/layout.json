@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.example.counter.app-mergeDebugResources-34:/layout/activity_main.xml",
+        "source": "com.example.counter.app-main-37:/layout/activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.example.counter.app-mergeDebugResources-34:\\layout\\activity_main.xml",
+        "source": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.example.counter.app-main-37:\\layout\\activity_main.xml"
+    }
+]
