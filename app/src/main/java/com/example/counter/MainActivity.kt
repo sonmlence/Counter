@@ -13,6 +13,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var prefManager: PrefManager
     private var counter = 0
+    private var increasing = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -22,22 +23,30 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         prefManager = PrefManager(this)
-
         counter = prefManager.getCounter()
-        binding.tvCounter.text = counter.toString()
+        updateUI()
 
         binding.btnIncrease.setOnClickListener {
-            counter++
-            binding.tvCounter.text = counter.toString()
+            if (increasing) {
+                if (counter < 10) counter++
+                if (counter == 10) increasing = false
+            } else {
+                if (counter > 0) counter--
+                if (counter == 0) increasing = true
+            }
             prefManager.saveCounter(counter)
+            updateUI()
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
-
-
         }
+    }
+
+    private fun updateUI() {
+        binding.tvCounter.text = counter.toString()
+        binding.btnIncrease.text = if (increasing) "+" else "−"
     }
 }
